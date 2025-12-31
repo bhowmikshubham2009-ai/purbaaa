@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Until I Found You - 2026 ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #ff4d6d; --accent: #ff85a1; }
+        body { margin: 0; padding: 0; background: #0b090a; color: white; font-family: 'Poppins', sans-serif; overflow: hidden; height: 100vh; display: flex; align-items: center; justify-content: center; }
+        
+        /* Floating Particles */
+        .particle { position: absolute; top: -50px; z-index: 100; pointer-events: none; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+
+        .card { position: relative; z-index: 10; width: 85%; max-width: 400px; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 30px; padding: 40px 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.8); display: none; text-align: center; }
+        .active { display: block; animation: zoomIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: scale(1); } }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 2.8rem; color: var(--primary); margin: 0; text-shadow: 0 0 15px rgba(255, 77, 109, 0.6); }
+        p { font-size: 1rem; color: #ccc; margin-top: 10px; }
+        
+        input { width: 80%; padding: 15px; border-radius: 50px; border: 1px solid var(--primary); background: transparent; color: white; text-align: center; margin: 25px 0; outline: none; font-size: 1rem; }
+        
+        .btn { background: var(--primary); color: white; border: none; padding: 15px 40px; border-radius: 50px; font-weight: bold; cursor: pointer; transition: 0.4s; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; }
+        .btn:hover { background: white; color: var(--primary); box-shadow: 0 0 20px white; }
+
+        #noBtn { position: relative; background: transparent; border: 1px solid #555; }
+
+        .res-list { height: 220px; overflow-y: auto; text-align: left; padding: 10px; margin: 20px 0; background: rgba(0,0,0,0.2); border-radius: 15px; }
+        .res-item { display: flex; align-items: center; margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 5px; }
+        .res-item input { width: 20px; margin-right: 15px; accent-color: var(--primary); }
+
+        .photo-frame { width: 180px; height: 180px; margin: 20px auto; border-radius: 50%; border: 4px solid var(--primary); padding: 5px; position: relative; }
+        .photo-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+        
+        .typewriter { font-family: 'Dancing Script', cursive; font-size: 1.4rem; color: #ffd1dc; min-height: 80px; }
+    </style>
+</head>
+<body>
+
+    <audio id="loveSong" loop>
+        <source src="https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/Tours/Enthusiast/Tours_-_01_-_Enthusiast.mp3" type="audio/mpeg">
+        </audio>
+
+    <div id="s1" class="card active">
+        <h1>Welcome Love ❤️</h1>
+        <p>A little secret is waiting for you...</p>
+        <input type="text" id="p1" placeholder="BF's crush name? (Messi)">
+        <br>
+        <button class="btn" onclick="checkP()">Unlock 🔓</button>
+    </div>
+
+    <div id="s2" class="card">
+        <h1>One Question...</h1>
+        <h2>Do you love me? 🥺</h2>
+        <button class="btn" onclick="go(3)">YES!</button>
+        <button class="btn" id="noBtn" onmouseover="dodge()">No</button>
+    </div>
+
+    <div id="s3" class="card">
+        <h1>2026 Resolutions ✨</h1>
+        <p>Class 11 & Boards Journey</p>
+        <div class="res-list" id="rL"></div>
+        <button class="btn" onclick="startSurprise()">See Surprise 🎁</button>
+    </div>
+
+    <div id="s4" class="card">
+        <h1>Happy New Year 2026</h1>
+        <div class="photo-frame">
+            <img src="https://i.ibb.co/yBXBZZVk/image.jpg" alt="My Queen">
+        </div>
+        <div class="typewriter" id="tw"></div>
+        <br>
+        <button class="btn" onclick="location.reload()" style="padding: 10px 20px; font-size: 0.7rem;">Play Again</button>
+    </div>
+
+    <script>
+        function checkP() {
+            if(document.getElementById('p1').value.trim().toLowerCase() === 'messi') go(2);
+            else alert("Dhur! Thik kore lekho.");
+        }
+
+        function go(n) {
+            document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+            document.getElementById('s'+n).classList.add('active');
+            if(n === 3) loadR();
+        }
+
+        function dodge() {
+            const b = document.getElementById('noBtn');
+            b.style.position = 'fixed';
+            b.style.left = Math.random() * 70 + '%';
+            b.style.top = Math.random() * 70 + '%';
+        }
+
+        function loadR() {
+            const r = ["10th Boards fatiye dewa", "Class 11-e notun memory", "Amake aro bhalobasa", "Ekshathe ghurte jawa", "Success-er dike agiye jawa", "Shob somoy smile kora", "Nijer jotno neowa", "Amader bondhutto shokto kora"];
+            document.getElementById('rL').innerHTML = r.map(t => `<div class="res-item"><input type="checkbox"><span>${t}</span></div>`).join('');
+        }
+
+        function startSurprise() {
+            go(4);
+            const m = document.getElementById('loveSong');
+            m.play().catch(() => console.log("Music needs interaction"));
+            
+            // Start Rain
+            setInterval(() => {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.innerHTML = ['🌹', '🎈', '❤️', '✨'][Math.floor(Math.random()*4)];
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.fontSize = Math.random() * 20 + 20 + 'px';
+                p.style.animationDuration = Math.random() * 3 + 2 + 's';
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 4000);
+            }, 200);
+
+            // Typewriter
+            const txt = "I would never fall in love again until I found her... and that's YOU! 2026 e tumi Class 11-e uthbe, Boards fatiye debe, ar ami shob somoy pash thakbo. Happy New Year My Queen!";
+            let j = 0;
+            function type() {
+                if(j < txt.length) {
+                    document.getElementById('tw').innerHTML += txt.charAt(j);
+                    j++;
+                    setTimeout(type, 60);
+                }
+            }
+            type();
+        }
+    </script>
+</body>
+</html>
